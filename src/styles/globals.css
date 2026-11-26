@@ -1,0 +1,115 @@
+/*!
+  LNGSHOT Fan Website - Global Styles
+  Primary color palette:
+  - Metallic Silver: #C7CDD6
+  - Electric Blue: #248BFF
+  - Neon Blue Glow: #00A8FF
+  - Primary Background: #080A0F
+  - Secondary Background: #10141D
+  - Card Background: #151B25
+  - Main Text: #F5F7FA
+  - Secondary Text: #929CAA
+  - Muted Borders: #283344
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #080A0F;
+  --bg-secondary: #10141D;
+  --bg-card: #151B25;
+  --metallic-silver: #C7CDD6;
+  --electric-blue: #248BFF;
+  --neon-blue: #00A8FF;
+  --main-text: #F5F7FA;
+  --secondary-text: #929CAA;
+  --muted-borders: #283344;
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Base styles */
+body {
+  font-family: 'Inter', 'Space Grotesk', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--main-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  color: var(--metallic-silver);
+}
+
+/* Custom utilities */
+.metallic-silver {
+  color: var(--metallic-silver);
+}
+
+.electric-blue {
+  color: var(--electric-blue);
+}
+
+.neon-blue {
+  color: var(--neon-blue);
+}
+
+.glow-electric {
+  box-shadow: 0 0 20px rgba(36, 139, 255, 0.4);
+}
+
+.background-float {
+  animation: float 20s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-borders);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--electric-blue);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus visible */
+.focus-visible:focus-visible {
+  outline: 2px solid var(--electric-blue);
+  outline-offset: 2px;
+}
